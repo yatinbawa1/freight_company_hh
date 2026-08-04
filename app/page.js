@@ -35,11 +35,8 @@ const STAGES = [
     body: "The journey begins with optimized metro collection. Rapid response dispatch secures your goods for the network.",
     keywords: ["Couriers", "Taxi Trucks"],
     nodeLabel: "Pickup",
-    specs: [
-      { k: "Service", v: "Local Courier" },
-      { k: "Module", v: "Taxi Truck" },
-      { k: "Status", v: "En Route" },
-    ],
+    image:
+      "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "hub",
@@ -51,11 +48,8 @@ const STAGES = [
     body: "Your shipment enters our certified sorting facility. Cross-docking and inventory management consolidate goods efficiently.",
     keywords: ["3PL", "Pick & Pack", "Distribution"],
     nodeLabel: "Hub",
-    specs: [
-      { k: "Service", v: "3PL Warehousing" },
-      { k: "Mode", v: "Cross-Dock" },
-      { k: "Status", v: "Consolidating" },
-    ],
+    image:
+      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "line-haul",
@@ -67,11 +61,8 @@ const STAGES = [
     body: "The backbone of the operation. Connecting major hubs (VIC, NSW, QLD) with continuous 24/7 Line Haul logistics.",
     keywords: ["Interstate Freight", "Line Haul", "Tri States Focus"],
     nodeLabel: "State Line",
-    specs: [
-      { k: "Service", v: "Interstate Freight" },
-      { k: "Route", v: "VIC - NSW - QLD" },
-      { k: "Status", v: "On Schedule" },
-    ],
+    image:
+      "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "hot-shot",
@@ -83,11 +74,8 @@ const STAGES = [
     body: "When precision timing is non-negotiable. Point-to-point, fast, and direct delivery to any location nationally.",
     keywords: ["Hot Shots"],
     nodeLabel: "Express",
-    specs: [
-      { k: "Service", v: "Express / Hot Shots" },
-      { k: "Mode", v: "Point-to-Point" },
-      { k: "Status", v: "Priority" },
-    ],
+    image:
+      "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "cold-chain",
@@ -99,11 +87,8 @@ const STAGES = [
     body: "Meeting strict compliance requirements for premium organic and dairy products during storage and transport.",
     keywords: ["Food Storage & Transport", "Certified organic and dairy"],
     nodeLabel: "Cold Chain",
-    specs: [
-      { k: "Service", v: "Temp-Controlled" },
-      { k: "Temp", v: "-18C" },
-      { k: "Status", v: "Compliant" },
-    ],
+    image:
+      "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: "final-mile",
@@ -115,11 +100,8 @@ const STAGES = [
     body: "Precision fulfillment complete. Direct communication and real-time tracking confirm arrival.",
     keywords: ["Pallet Management", "Product Launches & Recalls"],
     nodeLabel: "Delivered",
-    specs: [
-      { k: "Service", v: "Final Mile" },
-      { k: "Mode", v: "Pallet Mgmt" },
-      { k: "Status", v: "Delivered" },
-    ],
+    image:
+      "https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=900&q=80",
   },
 ];
 
@@ -197,58 +179,27 @@ function RegMarks({ className = "text-signal-500" }) {
   );
 }
 
-const BARCODE = [2, 1, 3, 1, 2, 4, 1, 2, 1, 3, 1, 2, 2, 1, 3];
-
-function Barcode() {
+function StageImage({ stage }) {
   return (
-    <div className="flex h-6 items-stretch gap-[2px]" aria-hidden>
-      {BARCODE.map((w, i) => (
-        <span key={i} className="bg-concrete-100" style={{ width: `${w}px` }} />
-      ))}
-    </div>
-  );
-}
-
-function DataPlate({ stage }) {
-  return (
-    <div className="relative border-2 border-graphite-700 bg-graphite-950 shadow-[12px_12px_0_0_rgba(10,13,22,0.6)]">
-      <RegMarks className="text-signal-500" />
-      <div className="flex items-center justify-between border-b-2 border-graphite-700 px-4 py-2">
-        <span className="font-mono text-[10px] tracking-[0.3em] text-concrete-500">
-          HH TRANSPORT // SPEC SHEET
-        </span>
-        <span className="font-mono text-[10px] font-semibold tracking-[0.25em] text-signal-400">
-          NODE {stage.node}
-        </span>
-      </div>
-
-      <div className="flex items-center justify-between px-6 py-6">
-        <stage.icon size={56} strokeWidth={1.4} className="text-steel-400" />
-        <span className="font-display text-6xl font-bold text-concrete-100">{stage.node}</span>
-      </div>
-
-      <div className="border-t-2 border-graphite-700">
-        {stage.specs.map((s, i) => (
-          <div
-            key={s.k}
-            className={`flex items-baseline justify-between px-4 py-2 font-mono text-[11px] ${
-              i !== stage.specs.length - 1 ? "border-b border-graphite-800" : ""
-            }`}
-          >
-            <span className="tracking-[0.25em] text-concrete-500">{s.k}</span>
-            <span className="font-semibold tracking-widest text-concrete-100">{s.v}</span>
+    <div className="relative w-full max-w-xs">
+      <div className="relative border-2 border-graphite-700 bg-graphite-950 p-2 shadow-[12px_12px_0_0_rgba(10,13,22,0.6)]">
+        <RegMarks className="text-signal-500" />
+        <div className="relative overflow-hidden">
+          <img
+            src={stage.image}
+            alt={stage.headline}
+            loading="lazy"
+            className="aspect-[4/5] w-full object-cover"
+          />
+          <div className="absolute left-2 top-2 inline-flex items-center gap-2 bg-signal-500 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.2em] text-graphite-950">
+            NODE {stage.node}
           </div>
-        ))}
+        </div>
+        <div className="flex items-center justify-between px-1 pt-2 pb-1 font-mono text-[10px] tracking-[0.2em] text-concrete-500">
+          <span className="text-signal-300">{stage.tag.toUpperCase()}</span>
+          <span>{stage.nodeLabel.toUpperCase()}</span>
+        </div>
       </div>
-
-      <div className="flex items-end justify-between px-4 py-3">
-        <Barcode />
-        <span className="font-mono text-[10px] tracking-[0.2em] text-concrete-500">
-          SHT-{stage.node}-{new Date().getFullYear()}
-        </span>
-      </div>
-
-      <div className="h-1.5 hazard-stripes" />
     </div>
   );
 }
@@ -501,7 +452,7 @@ export default function Page() {
                   </div>
 
                   <div className="hidden lg:col-span-5 lg:col-start-8 lg:block lg:translate-y-8">
-                    <DataPlate stage={stage} />
+                    <StageImage stage={stage} />
                   </div>
                 </div>
               </div>
@@ -738,7 +689,7 @@ export default function Page() {
                 <Phone size={11} />
                 0491 722 679
               </a>
-              <span className="ml-2">// AUSTRALIA WIDE</span>
+              <span className="ml-2">// AUSTRALIA</span>
             </p>
           </div>
 
@@ -749,10 +700,10 @@ export default function Page() {
             </p>
             <p className="mt-2 text-sm text-concrete-300">HH Transport</p>
             <a
-              href="mailto:hasibhamidi769@gmail.com"
+              href="mailto:info@hasibtransport.com"
               className="mt-1 block text-concrete-300 transition-colors hover:text-signal-400"
             >
-              hasibhamidi769@gmail.com
+              info@hasibtransport.com
             </a>
             <a
               href="tel:0491722679"
